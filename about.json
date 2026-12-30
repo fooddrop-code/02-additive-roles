@@ -1,0 +1,366 @@
+{
+ "구아검": {
+  "text": "구아라는 콩과 식물의 씨앗에서 얻는 가루입니다. 물에 녹으면 걸쭉해집니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 구아검",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-21.pdf"
+   }
+  ]
+ },
+ "로커스트콩검": {
+  "text": "캐럽나무 열매의 씨앗에서 얻는 가루입니다. 물에 녹으면 걸쭉해집니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 로커스트콩검",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-105.pdf"
+   },
+   {
+    "name": "위키백과(영문): 로커스트콩검",
+    "url": "https://en.wikipedia.org/wiki/Locust_bean_gum"
+   }
+  ]
+ },
+ "카라기난": {
+  "text": "붉은 해조류에서 뽑아낸 성분입니다. 식품을 걸쭉하게 하거나 성분이 분리되지 않게 하는 데 씁니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 카라기난",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-441.pdf"
+   },
+   {
+    "name": "식약처 품목별 사용기준의 주용도",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+   }
+  ]
+ },
+ "카라멜색소": {
+  "text": "당류나 전분을 분해한 원료를 가열해 만드는 짙은 갈색 색소입니다. 만드는 방법에 따라 네 가지로 나뉩니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 카라멜색소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-442.pdf"
+   }
+  ]
+ },
+ "효소처리스테비아": {
+  "text": "스테비아 추출물에 효소로 포도당을 붙여 만든 감미료입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 효소처리스테비아",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-602.pdf"
+   }
+  ]
+ },
+ "비타민B2": {
+  "text": "리보플라빈이라고도 부르는 비타민입니다. 노란색을 띱니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 비타민B2",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-172.pdf"
+   }
+  ]
+ },
+ "향료": {
+  "text": "식품에 향을 더하거나, 만드는 동안 날아간 향을 채우는 원료입니다. 어떤 성분을 섞었는지는 이름만으로 알 수 없습니다.",
+  "sources": [
+   {
+    "name": "식약처 보도자료(2015): 첨가물 용도 정의",
+    "url": "https://www.korea.kr/goNews/resources/attaches/2015.11/27/e113528d6015d90183f2fa3faa452e27.pdf"
+   }
+  ]
+ },
+ "스모크향": {
+  "text": "나무를 태울 때 나오는 연기를 모아 액체로 만든 향 원료입니다.",
+  "sources": [
+   {
+    "name": "위키백과(영문): 스모크향",
+    "url": "https://en.wikipedia.org/wiki/Liquid_smoke"
+   }
+  ]
+ },
+ "변성전분": {
+  "text": "곡물 등에서 얻은 전분을 소량의 화학물질로 처리해 성질을 바꾼 것입니다. 처리 방법에 따라 종류가 여럿입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 변성전분",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-156.pdf"
+   }
+  ]
+ },
+ "면류첨가알칼리제": {
+  "text": "탄산나트륨, 탄산칼륨, 인산염 같은 알칼리성 원료를 한 가지 이상 넣어 만든 것입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 면류첨가알칼리제",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-2-2.pdf"
+   }
+  ]
+ },
+ "5'-리보뉴클레오티드이나트륨": {
+  "text": "이노신산과 구아닐산의 나트륨염을 주로 섞은 조미 원료입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 5'-리보뉴클레오티드이나트륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-108.pdf"
+   }
+  ]
+ },
+ "이산화탄소": {
+  "text": "색과 맛, 냄새가 없는 기체입니다. 탄산음료의 거품이 바로 이것입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 이산화탄소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-350.pdf"
+   },
+   {
+    "name": "Encyclopedia.com, Soft Drink",
+    "url": "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/soft-drink"
+   }
+  ]
+ },
+ "구연산": {
+  "text": "레몬 같은 과일에도 들어 있는 신맛 성분입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 구연산",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-23.pdf"
+   },
+   {
+    "name": "위키백과(영문): 구연산",
+    "url": "https://en.wikipedia.org/wiki/Citric_acid"
+   }
+  ]
+ },
+ "인산": {
+  "text": "인이 들어 있는 산성 액체입니다. 색과 냄새가 없습니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 인산",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-365.pdf"
+   }
+  ]
+ },
+ "아스파탐": {
+  "text": "아미노산 두 가지로 만든 감미료입니다. 단맛이 강합니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 아스파탐",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-279.pdf"
+   },
+   {
+    "name": "위키백과(영문): 아스파탐",
+    "url": "https://en.wikipedia.org/wiki/Aspartame"
+   }
+  ]
+ },
+ "아세설팜칼륨": {
+  "text": "설탕보다 약 200배 단 합성 감미료입니다. 그래서 아주 적은 양만 씁니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 아세설팜칼륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-267.pdf"
+   },
+   {
+    "name": "위키백과(영문): 아세설팜칼륨",
+    "url": "https://en.wikipedia.org/wiki/Acesulfame_potassium"
+   }
+  ]
+ },
+ "구연산삼나트륨": {
+  "text": "구연산과 나트륨이 결합한 성분입니다. 약한 짠맛이 납니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 구연산삼나트륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-25.pdf"
+   }
+  ]
+ },
+ "카페인": {
+  "text": "커피와 차에도 들어 있는 쓴맛 성분입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 카페인",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-456.pdf"
+   }
+  ]
+ },
+ "비타민C": {
+  "text": "아스코브산이라고도 부르는 비타민입니다. 신맛이 납니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 비타민C",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-175.pdf"
+   }
+  ]
+ },
+ "아질산나트륨": {
+  "text": "아질산과 나트륨이 결합한 흰색 가루입니다. 햄 같은 가공육에 쓰는 것으로 잘 알려져 있습니다.",
+  "sources": [
+   {
+    "name": "위키백과(영문): 아질산나트륨",
+    "url": "https://en.wikipedia.org/wiki/Sodium_nitrite"
+   }
+  ]
+ },
+ "폴리인산나트륨": {
+  "text": "인산이 여러 개 이어진 인산염입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 폴리인산나트륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-545.pdf"
+   },
+   {
+    "name": "인산염 종류별 육가공품 비교 연구",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5654423/"
+   }
+  ]
+ },
+ "피로인산나트륨": {
+  "text": "인산 두 개가 이어진 인산염입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 피로인산나트륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-562.pdf"
+   }
+  ]
+ },
+ "메타인산나트륨": {
+  "text": "인산이 여러 개 이어진 인산염의 한 종류입니다. 폴리인산나트륨이라고도 불려 이름의 구분이 뚜렷하지 않습니다.",
+  "sources": [
+   {
+    "name": "위키백과(영문): 헥사메타인산나트륨",
+    "url": "https://en.wikipedia.org/wiki/Sodium_hexametaphosphate"
+   }
+  ]
+ },
+ "젖산나트륨": {
+  "text": "발효로 얻은 젖산과 나트륨이 결합한 성분입니다. 시럽 같은 액체입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 젖산나트륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-381.pdf"
+   },
+   {
+    "name": "위키백과(영문): 젖산나트륨",
+    "url": "https://en.wikipedia.org/wiki/Sodium_lactate"
+   }
+  ]
+ },
+ "초산나트륨": {
+  "text": "식초의 신맛 성분인 초산과 나트륨이 결합한 성분입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 초산나트륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-426.pdf"
+   },
+   {
+    "name": "위키백과(영문): 초산나트륨",
+    "url": "https://en.wikipedia.org/wiki/Sodium_acetate"
+   }
+  ]
+ },
+ "이산화규소": {
+  "text": "규소와 산소로 이루어진 흰색 물질입니다. 식품에는 결정이 아닌 형태를 씁니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 이산화규소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-348.pdf"
+   }
+  ]
+ },
+ "락색소": {
+  "text": "락깍지벌레가 내보내는 나뭇진 같은 물질을 물로 추출한 붉은색 계열 색소입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 락색소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-98.pdf"
+   }
+  ]
+ },
+ "글리신": {
+  "text": "아미노산의 하나입니다. 단맛이 납니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 글리신",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-63.pdf"
+   }
+  ]
+ },
+ "아라비아검": {
+  "text": "아카시아 계열 나무의 진액을 말려 만든 것입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 아라비아검",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-261.pdf"
+   }
+  ]
+ },
+ "비타민B1염산염": {
+  "text": "티아민이라고도 부르는 비타민 B1을 염산염 형태로 만든 흰색 가루입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 비타민B1염산염",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-170.pdf"
+   }
+  ]
+ },
+ "말티톨액": {
+  "text": "말티톨에 소비톨 같은 다른 성분이 섞인 시럽입니다. 단맛이 납니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 말티톨시럽",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-119.pdf"
+   }
+  ]
+ },
+ "셀룰로오스검": {
+  "text": "식물의 셀룰로스를 처리해 물에 녹게 만든 가루입니다. 물에 풀면 풀처럼 걸쭉해집니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 카복시메틸셀룰로스나트륨",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-448.pdf"
+   },
+   {
+    "name": "Goff, Ice Cream Technology e-Book, Stabilizers",
+    "url": "https://books.lib.uoguelph.ca/icecreamtechnologyebook/chapter/stabilizers/"
+   }
+  ]
+ },
+ "치자청색소": {
+  "text": "치자 열매 추출물을 효소로 처리해 만든 파란색 색소입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 치자청색소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-438.pdf"
+   }
+  ]
+ },
+ "심황색소": {
+  "text": "강황(심황)의 뿌리줄기에서 뽑은 노란색 계열 색소입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 심황색소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-255.pdf"
+   }
+  ]
+ },
+ "안나토색소": {
+  "text": "안나토 나무의 씨앗 겉면에서 얻는 주황빛 노란색 색소입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 안나토색소",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-285.pdf"
+   }
+  ]
+ },
+ "비트레드": {
+  "text": "비트 뿌리에서 얻는 붉은 자주색 색소입니다.",
+  "sources": [
+   {
+    "name": "식약처 규격: 비트레드",
+    "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-180.pdf"
+   }
+  ]
+ }
+}

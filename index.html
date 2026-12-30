@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>첨가물 역할 해석기</title>
+  <style>
+    :root {
+      --page: #FFFFFF;    /* 배경 */
+      --ink: #1D1B22;     /* 글자 */
+      --soft: #5D5A66;    /* 보조 글자 */
+      --line: #D9D7DE;    /* 구분선 */
+      --tint: #EEEDF1;    /* 식품 종류의 색. 아래에서 종류별로 바뀐다 */
+    }
+    [data-type="라면"] { --tint: #FFD3C2; }
+    [data-type="음료"] { --tint: #C9E4FF; }
+    [data-type="햄·소시지"] { --tint: #FFCFDC; }
+    [data-type="과자"] { --tint: #FFE38F; }
+    [data-type="아이스크림"] { --tint: #CBEFD6; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--page); color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    a { color: var(--ink); }
+    h1, h2, h3, p { margin: 0; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.25; letter-spacing: -0.03em; font-weight: 800; }
+    .soft { color: var(--soft); }
+
+    /* 첫 화면: 제품 고르기 */
+    .types { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 20px 0 16px; }
+    .types button { min-height: 44px; padding: 0; border: 0; border-bottom: 4px solid transparent; background: none; font-size: 17px; color: var(--soft); }
+    .types button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 800; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+    .product { display: flex; flex-direction: column; padding: 0; border: 3px solid var(--tint); border-radius: 20px; background: var(--tint); overflow: hidden; text-align: left; line-height: 1.4; }
+    .photo { display: grid; place-items: center; aspect-ratio: 1; padding: 12px; background: #FFFFFF; color: var(--soft); text-align: center; overflow: hidden; }
+    .photo img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+    .product:hover { border-color: var(--ink); }
+    .info { padding: 10px 12px 12px; }
+    .product strong { display: block; font-size: 17px; }
+
+    /* 제품 화면 */
+    .back { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .head { display: flex; gap: 18px; align-items: center; margin: 8px 0 28px; }
+    .head .photo { flex: 0 0 116px; padding: 8px; border: 3px solid var(--tint); border-radius: 20px; }
+    .head h1 { font-size: clamp(24px, 5vw, 36px); }
+    h2 { font-size: 20px; margin-bottom: 8px; }
+    .list { border-top: 1.5px solid var(--line); }
+    .list details { border-bottom: 1.5px solid var(--line); scroll-margin-top: 8px; }
+    summary { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; grid-row: 1 / 3; grid-column: 2; font-size: 28px; line-height: 1; }
+    details[open] > summary::after { content: "−"; }
+    .name { justify-self: start; padding: 1px 10px; border-radius: 8px; background: var(--tint); font-size: 18px; font-weight: 800; }
+    .what { grid-column: 1; margin-top: 4px; }
+    .body { padding: 0 0 22px; max-width: 40em; }
+    .body h3 { margin: 14px 0 2px; font-size: 15px; color: var(--soft); font-weight: 400; }
+    .body .lead { font-size: 17px; }
+    .more { font-size: 14px; color: var(--soft); margin-top: 14px; }
+    .more summary { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .more summary::after { content: none !important; }
+    .list .more { border: 0; }
+    .more p { margin-top: 6px; }
+    .others { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .others button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 22px; background: var(--tint); text-align: left; line-height: 1.35; }
+    .others button:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+    .plain { margin-top: 32px; }
+    .plain li { margin-top: 4px; }
+    .plain ul { margin: 0; padding-left: 20px; }
+    .label { margin-top: 32px; padding: 20px; border: 1.5px solid var(--line); border-radius: 20px; }
+    .label p { line-height: 1.95; word-break: normal; }
+    mark { padding: 2px 4px; border-radius: 5px; background: var(--tint); color: inherit; font-weight: 700; }
+    footer { margin-top: 48px; padding-top: 14px; border-top: 1.5px solid var(--line); font-size: 14px; color: var(--soft); }
+    footer p { margin-bottom: 6px; }
+    @media (min-width: 700px) { .products { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main>
+      <section id="home">
+        <h1>이 안에 뭐가 들었을까?</h1>
+        <p class="soft">제품을 누르면 들어 있는 첨가물과 넣은 이유를 알려드립니다.</p>
+        <div class="types" id="types" role="group" aria-label="식품 종류"></div>
+        <div class="products" id="products"></div>
+      </section>
+      <section id="detail" hidden></section>
+    </main>
+    <footer>
+      <p>제품 사진과 원재료명 출처: 한국식품안전관리인증원 <a href="https://www.data.go.kr/data/15033307/openapi.do">HACCP 제품이미지 및 포장지표기정보</a>. 지금 판매하는 제품과 다를 수 있습니다.</p>
+      <p>첨가물 설명과 역할은 AI가 쓴 초안입니다. 제조사가 밝힌 사용 목적이 아니며, 섭취 여부를 판단하는 용도로 쓸 수 없습니다.</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const { products, roles, about } = DATA;
+    const $ = id => document.getElementById(id);
+    const findRole = (name, type) => roles.find(r => r.additive === name && r.type === type);
+    const named = p => p.additives.filter(a => a.status === "이름 표시");
+    let type = "전체"; // 첫 화면에서 고른 식품 종류
+
+    // 태그 하나를 만드는 도우미
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    function button(text, onClick, className) {
+      const node = el("button", text, className);
+      node.type = "button";
+      node.addEventListener("click", onClick);
+      return node;
+    }
+    function sourceLine(title, sources) {
+      const line = el("p", title);
+      sources.forEach((s, i) => {
+        const link = el("a", s.name);
+        link.href = s.url;
+        line.append(i ? ", " : "", link);
+      });
+      return line;
+    }
+    // 사진을 불러오지 못하면 글자로 대신한다
+    function photo(p) {
+      const box = el("span", "", "photo");
+      if (!p.photo) { box.textContent = "사진 없음"; return box; }
+      const img = el("img");
+      img.alt = "";
+      img.addEventListener("error", () => box.replaceChildren("사진을 불러오지 못했습니다"));
+      img.src = p.photo;
+      box.append(img);
+      return box;
+    }
+    // 주소의 # 뒤에 제품과 첨가물을 적어 두면 뒤로 가기가 된다
+    const go = (id, name) => { location.hash = id ? id + (name ? "/" + encodeURIComponent(name) : "") : ""; };
+
+    function drawHome() {
+      const types = ["전체", ...new Set(products.map(p => p.type))];
+      $("types").replaceChildren(...types.map(t => {
+        const b = button(t, () => {
+          type = t;
+          drawHome();
+          $("types").querySelector('[aria-pressed="true"]').focus();
+        });
+        b.setAttribute("aria-pressed", t === type);
+        return b;
+      }));
+      $("products").replaceChildren(...products.filter(p => type === "전체" || p.type === type).map(p => {
+        const b = button("", () => go(p.id), "product");
+        b.dataset.type = p.type;
+        const info = el("span", "", "info");
+        info.append(el("strong", p.name), el("span", `첨가물 ${named(p).length}종`, "soft"));
+        b.append(photo(p), info);
+        return b;
+      }));
+    }
+
+    function drawAdditive(p, a) {
+      const role = findRole(a.name, p.type);
+      const item = el("details");
+      item.dataset.name = a.name;
+      const top = el("summary");
+      const unknown = role && role.role === "판단 어려움";
+      top.append(el("span", a.name, "name"),
+        el("span", !role ? "역할 설명 준비 중" : unknown ? "넣은 이유를 알기 어려움" : role.role, "what"));
+      const body = el("div", "", "body");
+      if (about[a.name]) body.append(el("h3", "어떤 것인가요?"), el("p", about[a.name].text, "lead"));
+      if (role) body.append(el("h3", "여기서는 왜 넣었나요?"), el("p", role.easy, "lead"));
+
+      const others = [...new Set(products.map(x => x.type))].filter(t => t !== p.type)
+        .map(t => products.find(x => x.type === t && named(x).some(y => y.name === a.name))).filter(Boolean);
+      if (others.length) {
+        const group = el("div", "", "others");
+        for (const x of others) {
+          const r = findRole(a.name, x.type);
+          const text = !r ? "준비 중" : r.role === "판단 어려움" ? "이유를 알기 어려움" : r.role;
+          const b = button(`${x.name}: ${text}`, () => go(x.id, a.name));
+          b.dataset.type = x.type;
+          group.append(b);
+        }
+        body.append(el("h3", "다른 식품에도 들어 있어요"), group);
+      }
+      if (role) {
+        const more = el("details", "", "more");
+        more.append(el("summary", "근거 보기"),
+          el("p", "판단 이유: " + role.reason),
+          el("p", "공식 용도: " + role.officialUse.join(", ")),
+          el("p", "확신 정도: " + role.confidence));
+        if (role.note) more.append(el("p", "참고: " + role.note));
+        if (about[a.name]) more.append(sourceLine("설명의 출처: ", about[a.name].sources));
+        more.append(sourceLine("역할의 출처: ", role.sources), el("p", role.humanChecked
+          ? "역할은 AI가 쓴 초안을 사람이 확인했습니다."
+          : "역할은 AI가 쓴 초안이며 아직 사람이 확인하지 않았습니다."));
+        body.append(more);
+      }
+      item.append(top, body);
+      return item;
+    }
+
+    function drawProduct(p, name) {
+      const box = $("detail");
+      box.dataset.type = p.type;
+      const head = el("div", "", "head");
+      const title = el("div");
+      const h1 = el("h1", p.name);
+      h1.tabIndex = -1;
+      title.append(h1, el("p", p.legalType, "soft"));
+      head.append(photo(p), title);
+      const list = el("div", "", "list");
+      list.append(...named(p).map(a => drawAdditive(p, a)));
+      box.replaceChildren(button("제품 목록으로", () => go(), "back"), head,
+        el("h2", `들어 있는 첨가물 ${named(p).length}종`), list);
+
+      const rest = p.additives.filter(a => a.status !== "이름 표시");
+      if (rest.length) {
+        const plain = el("div", "", "plain");
+        const ul = el("ul");
+        ul.append(...rest.map(a => el("li", a.status === "용도만 표시"
+          ? `${a.name}: 용도만 적혀 있어 어떤 물질인지 알 수 없습니다.`
+          : `${a.name}: 첨가물인지 확인하지 못했습니다.`)));
+        plain.append(el("h2", "라벨만으로 알 수 없는 것"), ul);
+        box.append(plain);
+      }
+
+      const label = el("div", "", "label");
+      const raw = el("p");
+      let at = 0;
+      for (const m of p.marks) {
+        raw.append(p.raw.slice(at, m.start));
+        const known = p.additives.find(a => a.name === m.name).status === "이름 표시";
+        const text = p.raw.slice(m.start, m.end);
+        raw.append(known ? el("mark", text) : text);
+        at = m.end;
+      }
+      raw.append(p.raw.slice(at));
+      label.append(el("h2", "원재료명 전체"), raw);
+      box.append(label);
+
+      const open = [...list.children].find(d => d.dataset.name === name);
+      if (open) {
+        open.open = true;
+        open.querySelector("summary").focus({ preventScroll: true });
+        open.scrollIntoView();
+      } else {
+        h1.focus({ preventScroll: true });
+        scrollTo(0, 0);
+      }
+    }
+
+    let homeScroll = 0, shown = "home";
+    function draw() {
+      const [id, part] = location.hash.slice(1).split("/");
+      const p = products.find(x => x.id === id);
+      let name = "";
+      try { name = decodeURIComponent(part || ""); } catch { /* 잘못된 주소는 무시 */ }
+      if (p && shown === "home") homeScroll = scrollY;
+      $("home").hidden = !!p;
+      $("detail").hidden = !p;
+      document.title = (p ? p.name + " - " : "") + "첨가물 역할 해석기";
+      if (p) drawProduct(p, name);
+      else if (shown !== "home") scrollTo(0, homeScroll); // 보던 자리로 돌아간다
+      shown = p ? "product" : "home";
+    }
+    addEventListener("hashchange", draw);
+    drawHome();
+    draw();
+  </script>
+</body>
+</html>
