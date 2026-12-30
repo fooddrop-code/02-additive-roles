@@ -1033,18 +1033,22 @@ const DATA = {
     "증점제",
     "안정제"
    ],
-   "role": "판단 어려움",
-   "easy": "걸쭉하게 만드는 재료지만, 이 라면의 면에서 하는 일은 라벨만으로 알기 어렵습니다.",
-   "reason": "라벨의 '면' 원료에 들어 있습니다. 면의 식감을 조절하는 용도일 수 있으나 확인하지 못했습니다.",
-   "confidence": "판단 어려움",
-   "note": "라면에 쓴 목적을 직접 밝힌 자료는 찾지 못했습니다.",
+   "role": "면의 탱글한 식감",
+   "easy": "면을 더 단단하고 탱글하게 만드는 것으로 보입니다.",
+   "reason": "라벨의 '면' 원료에 들어 있습니다. 구아검 같은 검류가 튀긴 라면의 면을 더 단단하게 만든다고 정리한 논문이 있습니다.",
+   "confidence": "보통",
+   "note": "이 제품을 시험한 결과는 아닙니다. 면이 붇는 것을 막는지는 자료로 확인하지 못했습니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "튀긴 라면의 첨가물 연구 (Applied Sciences, 2019)",
+     "url": "https://www.mdpi.com/2076-3417/9/5/936"
     }
    ],
-   "humanChecked": false
+   "humanChecked": true
   },
   {
    "additive": "구아검",
@@ -1185,7 +1189,7 @@ const DATA = {
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
     }
    ],
-   "humanChecked": false
+   "humanChecked": true
   },
   {
    "additive": "카라멜색소",
@@ -1242,7 +1246,7 @@ const DATA = {
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
     }
    ],
-   "humanChecked": false
+   "humanChecked": true
   },
   {
    "additive": "효소처리스테비아",
@@ -1407,8 +1411,8 @@ const DATA = {
    "officialUse": [
     "혼합제제라 하나로 정해져 있지 않음"
    ],
-   "role": "단단하고 덜 달라붙는 면",
-   "easy": "면을 단단하게 하고 서로 덜 달라붙게 합니다.",
+   "role": "단단하고 덜 끈적이는 면",
+   "easy": "면을 더 단단하고 덜 끈적이게 합니다.",
    "reason": "알칼리제를 넣은 면이 더 단단하고 덜 끈적였다는 연구가 있습니다.",
    "confidence": "높음",
    "note": "라벨에는 산도조절제로 적혀 있습니다. 근거는 노란 알칼리 면 연구이며, 이 제품을 시험한 결과는 아닙니다.",
@@ -1418,7 +1422,7 @@ const DATA = {
      "url": "https://agris.fao.org/search/en/records/65dfce7e7c7033e84bef0c13"
     }
    ],
-   "humanChecked": false
+   "humanChecked": true
   },
   {
    "additive": "5'-리보뉴클레오티드이나트륨",
@@ -1428,17 +1432,21 @@ const DATA = {
     "향미증진제"
    ],
    "role": "스프의 감칠맛",
-   "easy": "스프의 감칠맛을 끌어올립니다.",
+   "easy": "스프의 감칠맛을 극대화하고 춘장의 풍미를 살립니다.",
    "reason": "공식 주용도에 향미증진제가 있고, 라벨의 스프 원료에 들어 있습니다.",
    "confidence": "높음",
-   "note": "",
+   "note": "춘장의 풍미를 살린다는 것은 사람이 검토하며 쓴 설명이고, 자료로 확인하지는 못했습니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "위키백과(영문): 리보뉴클레오티드이나트륨",
+     "url": "https://en.wikipedia.org/wiki/Disodium_ribonucleotides"
     }
    ],
-   "humanChecked": false
+   "humanChecked": true
   },
   {
    "additive": "이산화탄소",
