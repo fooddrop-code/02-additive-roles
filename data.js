@@ -1199,13 +1199,17 @@ const DATA = {
    ],
    "role": "콜라의 갈색",
    "easy": "콜라 특유의 짙은 갈색을 냅니다.",
-   "reason": "공식 주용도가 착색료 하나이고, 제품이 갈색 콜라입니다.",
+   "reason": "공식 주용도가 착색료 하나이고, 코카콜라도 콜라 특유의 색을 내려고 카라멜색소를 쓴다고 설명합니다.",
    "confidence": "높음",
-   "note": "",
+   "note": "코카콜라의 설명은 일반 콜라에 대한 것입니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "코카콜라 원재료 안내 (필리핀, 일반 콜라)",
+     "url": "https://www.coca-cola.com/ph/en/about-us/faq/what-are-the-ingredients-of-coca-cola-classic"
     }
    ],
    "humanChecked": false
@@ -1336,13 +1340,17 @@ const DATA = {
    ],
    "role": "훈연한 듯한 향",
    "easy": "연기를 쐰 듯한 향을 더합니다.",
-   "reason": "공식 주용도가 향료이고, 라벨에 '스모크향'이라고 적혀 있습니다.",
+   "reason": "공식 주용도가 향료이고, 나무 연기로 익히는 것을 대신해 향을 내는 데 쓰는 원료입니다.",
    "confidence": "높음",
    "note": "",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "위키백과(영문), 스모크향",
+     "url": "https://en.wikipedia.org/wiki/Liquid_smoke"
     }
    ],
    "humanChecked": false
@@ -1508,7 +1516,7 @@ const DATA = {
    ],
    "role": "새콤한 맛",
    "easy": "음료에 새콤한 맛을 더합니다.",
-   "reason": "코카콜라는 콜라의 새콤한 맛이 인산에서 나온다고 설명합니다.",
+   "reason": "코카콜라는 콜라의 새콤한 맛이 인산에서 나온다고 설명합니다. 우유가 든 산성 음료에 쓸 수 있는 산으로 인산을 적은 특허도 있습니다.",
    "confidence": "보통",
    "note": "코카콜라의 설명은 일반 콜라에 대한 것입니다. 밀키스에 쓴 이유는 직접 확인하지 못했습니다.",
    "sources": [
@@ -1519,6 +1527,10 @@ const DATA = {
     {
      "name": "코카콜라 원재료 안내 (필리핀, 일반 콜라)",
      "url": "https://www.coca-cola.com/ph/en/about-us/faq/what-are-the-ingredients-of-coca-cola-classic"
+    },
+    {
+     "name": "산성 음료 특허 US6413561",
+     "url": "https://patents.google.com/patent/US6413561"
     }
    ],
    "humanChecked": false
@@ -1531,13 +1543,17 @@ const DATA = {
    ],
    "role": "설탕을 대신하는 단맛",
    "easy": "설탕 없이 단맛을 냅니다.",
-   "reason": "공식 주용도가 감미료 하나이고, 라벨에도 합성감미료로 적혀 있습니다.",
+   "reason": "공식 주용도가 감미료 하나이고, 라벨에도 합성감미료로 적혀 있습니다. 저칼로리 콜라 실험에서도 설탕을 대신하는 감미료로 쓰였습니다.",
    "confidence": "높음",
    "note": "",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "IFT Food Technology (2002), 저칼로리 음료 감미료",
+     "url": "https://www.ift.org/food-technology-magazine/optimizing-sweetener-blends-for-low-calorie-beverages"
     }
    ],
    "humanChecked": false
@@ -1549,8 +1565,8 @@ const DATA = {
     "감미료"
    ],
    "role": "설탕에 가까운 단맛",
-   "easy": "설탕 없이, 아스파탐과 함께 설탕에 가까운 단맛을 냅니다.",
-   "reason": "두 감미료를 섞으면 하나만 쓸 때보다 설탕에 가까운 단맛이 났다는 연구가 있습니다.",
+   "easy": "설탕 없이 단맛을 내고, 아스파탐의 단맛이 입에 오래 남는 것을 줄입니다.",
+   "reason": "아스파탐만 쓰면 단맛이 오래 남지만, 아세설팜칼륨을 섞으면 뒷맛이 줄고 설탕에 가까워졌다는 연구가 있습니다.",
    "confidence": "높음",
    "note": "근거는 콜라를 포함한 음료 실험이며, 이 제품을 시험한 결과는 아닙니다.",
    "sources": [
@@ -1641,7 +1657,7 @@ const DATA = {
    ],
    "role": "붉은색 유지와 세균 억제",
    "easy": "익힌 뒤에도 햄이 분홍빛을 띠게 하고, 세균이 자라는 것을 막습니다.",
-   "reason": "공식 주용도가 발색제와 보존료이고, 라벨에는 발색제로 적혀 있습니다.",
+   "reason": "공식 주용도가 발색제와 보존료입니다. 소시지 연구 논문도 미생물이 자라는 것을 막고 가공육의 색을 낸다고 설명합니다.",
    "confidence": "높음",
    "note": "",
    "sources": [
@@ -1652,6 +1668,10 @@ const DATA = {
     {
      "name": "위키백과(영문), 염지",
      "url": "https://en.wikipedia.org/wiki/Curing_(food_preservation)"
+    },
+    {
+     "name": "비트와 아질산나트륨 소시지 연구 (2015)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4662151/"
     }
    ],
    "humanChecked": false
@@ -1781,15 +1801,19 @@ const DATA = {
     "여과보조제",
     "거품제거제"
    ],
-   "role": "판단 어려움",
-   "easy": "가루가 뭉치지 않게 하는 재료로 알려져 있지만, 이 소시지에서 하는 일은 라벨만으로 알기 어렵습니다.",
-   "reason": "젖산나트륨, 초산나트륨과 섞인 혼합제제에 들어 있습니다. 공식 주용도에 고결방지제가 있지만, 함께 섞인 젖산나트륨은 공식 규격에 액체로 적혀 있어 가루를 위한 것인지 확인하지 못했습니다.",
-   "confidence": "판단 어려움",
-   "note": "",
+   "role": "가루가 뭉치지 않게 하기",
+   "easy": "함께 섞인 가루 원료가 덩어리지는 것을 막는 것으로 보입니다.",
+   "reason": "젖산나트륨, 초산나트륨과 섞인 혼합제제에 들어 있고, 공식 주용도에 고결방지제가 있습니다. 익힌 고기 제품용으로 젖산나트륨과 초산염을 섞은 가루 제품이 실제로 있습니다.",
+   "confidence": "보통",
+   "note": "이 소시지에 쓴 혼합제제가 가루인지는 라벨에 적혀 있지 않습니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "Corbion, 육제품용 혼합 원료 Opti.Form",
+     "url": "https://www.corbion.com/en/products/meat-poultry-fish-and-seafood-products/optiform"
     }
    ],
    "humanChecked": false
@@ -1802,9 +1826,9 @@ const DATA = {
    ],
    "role": "소시지의 붉은색",
    "easy": "소시지를 붉은빛으로 보이게 합니다.",
-   "reason": "공식 주용도가 착색료 하나이고, 붉은색에서 짙은 갈색을 띠는 색소입니다.",
+   "reason": "공식 주용도가 착색료 하나입니다. 락색소의 색소 성분과 홍국색소를 함께 넣은 소시지가 더 붉어졌다는 연구가 있습니다.",
    "confidence": "높음",
-   "note": "",
+   "note": "연구는 두 색소를 함께 쓴 결과라 락색소만의 효과는 아닙니다. 이 제품을 시험한 결과도 아닙니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
@@ -1813,6 +1837,10 @@ const DATA = {
     {
      "name": "식약처 락색소 규격",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-98.pdf"
+    },
+    {
+     "name": "홍국·락카인산 소시지 연구 (2017)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5355573/"
     }
    ],
    "humanChecked": false
@@ -1928,7 +1956,7 @@ const DATA = {
    ],
    "role": "메론색 만들기",
    "easy": "파란색 색소로, 노란색 색소와 섞여 메론 같은 연두색을 내는 것으로 보입니다.",
-   "reason": "공식 주용도가 착색료 하나이고, 라벨에 심황색소와 나란히 적혀 있습니다.",
+   "reason": "파란색 치자색소와 노란색 치자색소를 섞어 아이스크림용 녹색을 만든 색소 제품이 있습니다. 이 라벨에는 심황색소와 나란히 적혀 있습니다.",
    "confidence": "보통",
    "note": "두 색을 섞어 연두색을 냈다는 것은 추정입니다.",
    "sources": [
@@ -1939,6 +1967,10 @@ const DATA = {
     {
      "name": "식약처 치자청색소 규격",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-438.pdf"
+    },
+    {
+     "name": "녹색 색소 제품 설명 (KC Green CG-1)",
+     "url": "https://www.ingredientsnetwork.com/kc-green-cg-1-prod1326646.html"
     }
    ],
    "humanChecked": false
@@ -1951,13 +1983,17 @@ const DATA = {
    ],
    "role": "메론색 만들기",
    "easy": "노란색 색소로, 파란색 색소와 섞여 메론 같은 연두색을 내는 것으로 보입니다.",
-   "reason": "공식 주용도가 착색료 하나이고, 라벨에 치자청색소와 나란히 적혀 있습니다.",
+   "reason": "파란색 치자색소와 노란색 치자색소를 섞어 아이스크림용 녹색을 만든 색소 제품이 있습니다. 이 라벨에는 노란색인 심황색소가 치자청색소와 나란히 적혀 있습니다.",
    "confidence": "보통",
    "note": "두 색을 섞어 연두색을 냈다는 것은 추정입니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "녹색 색소 제품 설명 (KC Green CG-1)",
+     "url": "https://www.ingredientsnetwork.com/kc-green-cg-1-prod1326646.html"
     }
    ],
    "humanChecked": false
@@ -1968,15 +2004,19 @@ const DATA = {
    "officialUse": [
     "착색료"
    ],
-   "role": "아이스크림의 색",
-   "easy": "아이스크림에 색을 냅니다.",
-   "reason": "공식 주용도가 착색료 하나이고, 비트레드와 섞인 혼합제제로 들어 있습니다.",
-   "confidence": "높음",
-   "note": "두 색소를 섞어 어떤 색을 내려 했는지는 라벨에 적혀 있지 않습니다.",
+   "role": "바닐라의 노르스름한 색",
+   "easy": "아이스크림을 바닐라답게 노르스름하게 보이게 하는 것으로 보입니다.",
+   "reason": "바닐라 아이스크림에 흔히 안나토색소로 색을 낸다는 설명이 있고, 이 제품은 바닐라향이 들어 있습니다.",
+   "confidence": "보통",
+   "note": "비트레드와 섞어 정확히 어떤 색을 내려 했는지는 라벨에 적혀 있지 않습니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
+    },
+    {
+     "name": "NATCOL, 천연색소 사용 예",
+     "url": "https://natcol.org/natural-food-color/usage-and-applications/"
     }
    ],
    "humanChecked": false
@@ -1989,9 +2029,9 @@ const DATA = {
    ],
    "role": "아이스크림의 색",
    "easy": "아이스크림에 색을 냅니다. 비트에서 얻은 붉은 자주색 색소입니다.",
-   "reason": "공식 주용도가 착색료 하나이고, 안나토색소와 섞인 혼합제제로 들어 있습니다.",
-   "confidence": "높음",
-   "note": "두 색소를 섞어 어떤 색을 내려 했는지는 라벨에 적혀 있지 않습니다.",
+   "reason": "공식 주용도가 착색료 하나이고, 안나토색소와 섞인 혼합제제로 들어 있습니다. 아이스크림의 색은 맛에 어울리게 고른다고 합니다.",
+   "confidence": "보통",
+   "note": "비트레드는 주로 딸기 아이스크림에 쓴다고 알려져 있어, 바닐라 제품에 넣은 이유는 확인하지 못했습니다.",
    "sources": [
     {
      "name": "식약처 품목별 사용기준의 주용도",
@@ -2000,6 +2040,14 @@ const DATA = {
     {
      "name": "식약처 비트레드 규격",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-180.pdf"
+    },
+    {
+     "name": "Goff, Ice Cream Technology e-Book, Colour in Ice Cream",
+     "url": "https://books.lib.uoguelph.ca/icecreamtechnologyebook/chapter/colour-in-ice-cream/"
+    },
+    {
+     "name": "NATCOL, 천연색소 사용 예",
+     "url": "https://natcol.org/natural-food-color/usage-and-applications/"
     }
    ],
    "humanChecked": false
