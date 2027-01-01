@@ -2053,17 +2053,25 @@ const DATA = {
    "humanChecked": false
   }
  ],
- "about": {
-  "구아검": {
+ "additives": [
+  {
+   "name": "구아검",
    "text": "구아라는 콩과 식물의 씨앗에서 얻는 가루입니다. 물에 녹으면 걸쭉해집니다.",
    "sources": [
     {
      "name": "식약처 규격: 구아검",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-21.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "증점제",
+    "안정제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "로커스트콩검": {
+  {
+   "name": "로커스트콩검",
    "text": "캐럽나무 열매의 씨앗에서 얻는 가루입니다. 물에 녹으면 걸쭉해집니다.",
    "sources": [
     {
@@ -2074,9 +2082,16 @@ const DATA = {
      "name": "위키백과(영문): 로커스트콩검",
      "url": "https://en.wikipedia.org/wiki/Locust_bean_gum"
     }
-   ]
+   ],
+   "uses": [
+    "증점제",
+    "안정제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "카라기난": {
+  {
+   "name": "카라기난",
    "text": "붉은 해조류에서 뽑아낸 성분입니다. 식품을 걸쭉하게 하거나 성분이 분리되지 않게 하는 데 씁니다.",
    "sources": [
     {
@@ -2087,81 +2102,150 @@ const DATA = {
      "name": "식약처 품목별 사용기준의 주용도",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "유화제",
+    "증점제",
+    "안정제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "카라멜색소": {
+  {
+   "name": "카라멜색소",
    "text": "당류나 전분을 분해한 원료를 가열해 만드는 짙은 갈색 색소입니다. 만드는 방법에 따라 네 가지로 나뉩니다.",
    "sources": [
     {
      "name": "식약처 규격: 카라멜색소",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-442.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "착색료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "효소처리스테비아": {
+  {
+   "name": "효소처리스테비아",
    "text": "스테비아 추출물에 효소로 포도당을 붙여 만든 감미료입니다.",
    "sources": [
     {
      "name": "식약처 규격: 효소처리스테비아",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-602.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "감미료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "비타민B2": {
+  {
+   "name": "비타민B2",
    "text": "리보플라빈이라고도 부르는 비타민입니다. 노란색을 띱니다.",
    "sources": [
     {
      "name": "식약처 규격: 비타민B2",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-172.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "영양강화제"
+   ],
+   "aliases": [
+    "리보플라빈"
+   ],
+   "evaluation": null
   },
-  "향료": {
+  {
+   "name": "향료",
    "text": "식품에 향을 더하거나, 만드는 동안 날아간 향을 채우는 원료입니다. 어떤 성분을 섞었는지는 이름만으로 알 수 없습니다.",
    "sources": [
     {
      "name": "식약처 보도자료(2015): 첨가물 용도 정의",
      "url": "https://www.korea.kr/goNews/resources/attaches/2015.11/27/e113528d6015d90183f2fa3faa452e27.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "향료"
+   ],
+   "aliases": [
+    "레몬라임향",
+    "바닐라향",
+    "착향료",
+    "천연바닐라향",
+    "천연착향료",
+    "천연향료",
+    "합성착향료",
+    "합성향료"
+   ],
+   "evaluation": null
   },
-  "스모크향": {
+  {
+   "name": "스모크향",
    "text": "나무를 태울 때 나오는 연기를 모아 액체로 만든 향 원료입니다.",
    "sources": [
     {
      "name": "위키백과(영문): 스모크향",
      "url": "https://en.wikipedia.org/wiki/Liquid_smoke"
     }
-   ]
+   ],
+   "uses": [
+    "향료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "변성전분": {
+  {
+   "name": "변성전분",
    "text": "곡물 등에서 얻은 전분을 소량의 화학물질로 처리해 성질을 바꾼 것입니다. 처리 방법에 따라 종류가 여럿입니다.",
    "sources": [
     {
      "name": "식약처 규격: 변성전분",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-156.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "증점제",
+    "안정제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "면류첨가알칼리제": {
+  {
+   "name": "면류첨가알칼리제",
    "text": "탄산나트륨, 탄산칼륨, 인산염 같은 알칼리성 원료를 한 가지 이상 넣어 만든 것입니다.",
    "sources": [
     {
      "name": "식약처 규격: 면류첨가알칼리제",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-2-2.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "혼합제제라 하나로 정해져 있지 않음"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "5'-리보뉴클레오티드이나트륨": {
+  {
+   "name": "5'-리보뉴클레오티드이나트륨",
    "text": "이노신산과 구아닐산의 나트륨염을 주로 섞은 조미 원료입니다.",
    "sources": [
     {
      "name": "식약처 규격: 5'-리보뉴클레오티드이나트륨",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-108.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "영양강화제",
+    "향미증진제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "이산화탄소": {
+  {
+   "name": "이산화탄소",
    "text": "색과 맛, 냄새가 없는 기체입니다. 탄산음료의 거품이 바로 이것입니다.",
    "sources": [
     {
@@ -2172,9 +2256,16 @@ const DATA = {
      "name": "Encyclopedia.com, Soft Drink",
      "url": "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/soft-drink"
     }
-   ]
+   ],
+   "uses": [
+    "분사제",
+    "충전제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "구연산": {
+  {
+   "name": "구연산",
    "text": "레몬 같은 과일에도 들어 있는 신맛 성분입니다.",
    "sources": [
     {
@@ -2185,18 +2276,31 @@ const DATA = {
      "name": "위키백과(영문): 구연산",
      "url": "https://en.wikipedia.org/wiki/Citric_acid"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "인산": {
+  {
+   "name": "인산",
    "text": "인이 들어 있는 산성 액체입니다. 색과 냄새가 없습니다.",
    "sources": [
     {
      "name": "식약처 규격: 인산",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-365.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제",
+    "영양강화제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "아스파탐": {
+  {
+   "name": "아스파탐",
    "text": "아미노산 두 가지로 만든 감미료입니다. 단맛이 강합니다.",
    "sources": [
     {
@@ -2207,9 +2311,21 @@ const DATA = {
      "name": "위키백과(영문): 아스파탐",
      "url": "https://en.wikipedia.org/wiki/Aspartame"
     }
-   ]
+   ],
+   "uses": [
+    "감미료"
+   ],
+   "aliases": [],
+   "evaluation": {
+    "text": "미국 FDA는 승인된 사용 조건에서 일반 인구에 안전하다고 설명합니다. 국제암연구소(IARC)는 2023년에 ‘사람에게 암을 일으킬 가능성이 있는 물질’로 분류했고, FDA는 이 결론에 동의하지 않는다고 밝혔습니다. 페닐케톤뇨증(PKU)이 있는 사람은 피하거나 섭취를 제한해야 합니다.",
+    "source": {
+     "name": "FDA: 아스파탐과 그 밖의 감미료",
+     "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+    }
+   }
   },
-  "아세설팜칼륨": {
+  {
+   "name": "아세설팜칼륨",
    "text": "설탕보다 약 200배 단 합성 감미료입니다. 그래서 아주 적은 양만 씁니다.",
    "sources": [
     {
@@ -2220,45 +2336,87 @@ const DATA = {
      "name": "위키백과(영문): 아세설팜칼륨",
      "url": "https://en.wikipedia.org/wiki/Acesulfame_potassium"
     }
-   ]
+   ],
+   "uses": [
+    "감미료"
+   ],
+   "aliases": [],
+   "evaluation": {
+    "text": "미국 FDA는 승인된 사용 조건에서 일반 인구에 안전하다고 설명합니다.",
+    "source": {
+     "name": "FDA: 아스파탐과 그 밖의 감미료",
+     "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+    }
+   }
   },
-  "구연산삼나트륨": {
+  {
+   "name": "구연산삼나트륨",
    "text": "구연산과 나트륨이 결합한 성분입니다. 약한 짠맛이 납니다.",
    "sources": [
     {
      "name": "식약처 규격: 구연산삼나트륨",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-25.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제",
+    "영양강화제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "카페인": {
+  {
+   "name": "카페인",
    "text": "커피와 차에도 들어 있는 쓴맛 성분입니다.",
    "sources": [
     {
      "name": "식약처 규격: 카페인",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-456.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "향미증진제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "비타민C": {
+  {
+   "name": "비타민C",
    "text": "아스코브산이라고도 부르는 비타민입니다. 신맛이 납니다.",
    "sources": [
     {
      "name": "식약처 규격: 비타민C",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-175.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "산화방지제",
+    "영양강화제"
+   ],
+   "aliases": [
+    "L-아스코브산",
+    "아스코브산"
+   ],
+   "evaluation": null
   },
-  "아질산나트륨": {
+  {
+   "name": "아질산나트륨",
    "text": "아질산과 나트륨이 결합한 흰색 가루입니다. 햄 같은 가공육에 쓰는 것으로 잘 알려져 있습니다.",
    "sources": [
     {
      "name": "위키백과(영문): 아질산나트륨",
      "url": "https://en.wikipedia.org/wiki/Sodium_nitrite"
     }
-   ]
+   ],
+   "uses": [
+    "발색제",
+    "보존료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "폴리인산나트륨": {
+  {
+   "name": "폴리인산나트륨",
    "text": "인산이 여러 개 이어진 인산염입니다.",
    "sources": [
     {
@@ -2269,27 +2427,48 @@ const DATA = {
      "name": "인산염 종류별 육가공품 비교 연구",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5654423/"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제",
+    "팽창제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "피로인산나트륨": {
+  {
+   "name": "피로인산나트륨",
    "text": "인산 두 개가 이어진 인산염입니다.",
    "sources": [
     {
      "name": "식약처 규격: 피로인산나트륨",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-562.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제",
+    "팽창제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "메타인산나트륨": {
+  {
+   "name": "메타인산나트륨",
    "text": "인산이 여러 개 이어진 인산염의 한 종류입니다. 폴리인산나트륨이라고도 불려 이름의 구분이 뚜렷하지 않습니다.",
    "sources": [
     {
      "name": "위키백과(영문): 헥사메타인산나트륨",
      "url": "https://en.wikipedia.org/wiki/Sodium_hexametaphosphate"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제",
+    "팽창제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "젖산나트륨": {
+  {
+   "name": "젖산나트륨",
    "text": "발효로 얻은 젖산과 나트륨이 결합한 성분입니다. 시럽 같은 액체입니다.",
    "sources": [
     {
@@ -2300,9 +2479,18 @@ const DATA = {
      "name": "위키백과(영문): 젖산나트륨",
      "url": "https://en.wikipedia.org/wiki/Sodium_lactate"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제",
+    "향미증진제",
+    "유화제",
+    "영양강화제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "초산나트륨": {
+  {
+   "name": "초산나트륨",
    "text": "식초의 신맛 성분인 초산과 나트륨이 결합한 성분입니다.",
    "sources": [
     {
@@ -2313,63 +2501,115 @@ const DATA = {
      "name": "위키백과(영문): 초산나트륨",
      "url": "https://en.wikipedia.org/wiki/Sodium_acetate"
     }
-   ]
+   ],
+   "uses": [
+    "산도조절제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "이산화규소": {
+  {
+   "name": "이산화규소",
    "text": "규소와 산소로 이루어진 흰색 물질입니다. 식품에는 결정이 아닌 형태를 씁니다.",
    "sources": [
     {
      "name": "식약처 규격: 이산화규소",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-348.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "고결방지제",
+    "여과보조제",
+    "거품제거제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "락색소": {
+  {
+   "name": "락색소",
    "text": "락깍지벌레가 내보내는 나뭇진 같은 물질을 물로 추출한 붉은색 계열 색소입니다.",
    "sources": [
     {
      "name": "식약처 규격: 락색소",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-98.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "착색료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "글리신": {
+  {
+   "name": "글리신",
    "text": "아미노산의 하나입니다. 단맛이 납니다.",
    "sources": [
     {
      "name": "식약처 규격: 글리신",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-63.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "영양강화제",
+    "향미증진제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "아라비아검": {
+  {
+   "name": "아라비아검",
    "text": "아카시아 계열 나무의 진액을 말려 만든 것입니다.",
    "sources": [
     {
      "name": "식약처 규격: 아라비아검",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-261.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "증점제",
+    "안정제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "비타민B1염산염": {
+  {
+   "name": "비타민B1염산염",
    "text": "티아민이라고도 부르는 비타민 B1을 염산염 형태로 만든 흰색 가루입니다.",
    "sources": [
     {
      "name": "식약처 규격: 비타민B1염산염",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-170.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "영양강화제"
+   ],
+   "aliases": [
+    "티바민B1염산염",
+    "티아민염산염"
+   ],
+   "evaluation": null
   },
-  "말티톨액": {
+  {
+   "name": "말티톨액",
    "text": "말티톨에 소비톨 같은 다른 성분이 섞인 시럽입니다. 단맛이 납니다.",
    "sources": [
     {
      "name": "식약처 규격: 말티톨시럽",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-119.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "감미료",
+    "습윤제"
+   ],
+   "aliases": [
+    "말티톨시럽"
+   ],
+   "evaluation": null
   },
-  "셀룰로오스검": {
+  {
+   "name": "셀룰로오스검",
    "text": "식물의 셀룰로스를 처리해 물에 녹게 만든 가루입니다. 물에 풀면 풀처럼 걸쭉해집니다.",
    "sources": [
     {
@@ -2380,43 +2620,225 @@ const DATA = {
      "name": "Goff, Ice Cream Technology e-Book, Stabilizers",
      "url": "https://books.lib.uoguelph.ca/icecreamtechnologyebook/chapter/stabilizers/"
     }
-   ]
+   ],
+   "uses": [
+    "증점제",
+    "안정제"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "치자청색소": {
+  {
+   "name": "치자청색소",
    "text": "치자 열매 추출물을 효소로 처리해 만든 파란색 색소입니다.",
    "sources": [
     {
      "name": "식약처 규격: 치자청색소",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-438.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "착색료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "심황색소": {
+  {
+   "name": "심황색소",
    "text": "강황(심황)의 뿌리줄기에서 뽑은 노란색 계열 색소입니다.",
    "sources": [
     {
      "name": "식약처 규격: 심황색소",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-255.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "착색료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "안나토색소": {
+  {
+   "name": "안나토색소",
    "text": "안나토 나무의 씨앗 겉면에서 얻는 주황빛 노란색 색소입니다.",
    "sources": [
     {
      "name": "식약처 규격: 안나토색소",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-285.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "착색료"
+   ],
+   "aliases": [],
+   "evaluation": null
   },
-  "비트레드": {
+  {
+   "name": "비트레드",
    "text": "비트 뿌리에서 얻는 붉은 자주색 색소입니다.",
    "sources": [
     {
      "name": "식약처 규격: 비트레드",
      "url": "https://www.foodsafetykorea.go.kr/upload/residue/2-4-180.pdf"
     }
-   ]
+   ],
+   "uses": [
+    "착색료"
+   ],
+   "aliases": [],
+   "evaluation": null
+  },
+  {
+   "name": "레시틴",
+   "text": "물과 기름이 골고루 섞이도록 돕습니다.",
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ],
+   "uses": [
+    "유화제"
+   ],
+   "aliases": [
+    "대두레시틴",
+    "해바라기레시틴"
+   ],
+   "evaluation": {
+    "text": "유럽 EFSA는 2017년 평가에서, 보고된 용도와 추정 섭취량이라면 만 1세가 넘은 일반 인구에 안전성 우려가 없다고 보았습니다.",
+    "source": {
+     "name": "EFSA: 레시틴 재평가 (2017)",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7010002/"
+    }
+   }
+  },
+  {
+   "name": "펙틴",
+   "text": "식품을 걸쭉하게 만듭니다.",
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ],
+   "uses": [
+    "증점제"
+   ],
+   "aliases": [],
+   "evaluation": null
+  },
+  {
+   "name": "탄산수소나트륨",
+   "text": "반죽이 부풀어 오르도록 돕습니다.",
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ],
+   "uses": [
+    "팽창제"
+   ],
+   "aliases": [
+    "중탄산나트륨"
+   ],
+   "evaluation": null
+  },
+  {
+   "name": "L-글루탐산나트륨",
+   "text": "식품의 맛을 더합니다.",
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ],
+   "uses": [
+    "향미증진제"
+   ],
+   "aliases": [
+    "L-글루타민산나트륨",
+    "MSG",
+    "글루타민산나트륨",
+    "글루탐산나트륨"
+   ],
+   "evaluation": null
+  },
+  {
+   "name": "소브산",
+   "text": "미생물 때문에 품질이 떨어지는 것을 늦춥니다.",
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ],
+   "uses": [
+    "보존료"
+   ],
+   "aliases": [
+    "소르빈산"
+   ],
+   "evaluation": null
+  },
+  {
+   "name": "안식향산",
+   "text": "미생물 때문에 품질이 떨어지는 것을 늦춥니다.",
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ],
+   "uses": [
+    "보존료"
+   ],
+   "aliases": [
+    "벤조산"
+   ],
+   "evaluation": null
+  },
+  {
+   "name": "수크랄로스",
+   "text": "식품에 단맛을 냅니다.",
+   "sources": [
+    {
+     "name": "FDA: 아스파탐과 그 밖의 감미료",
+     "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+    }
+   ],
+   "uses": [
+    "감미료"
+   ],
+   "aliases": [],
+   "evaluation": {
+    "text": "미국 FDA는 승인된 사용 조건에서 일반 인구에 안전하다고 설명합니다.",
+    "source": {
+     "name": "FDA: 아스파탐과 그 밖의 감미료",
+     "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+    }
+   }
+  },
+  {
+   "name": "이산화티타늄",
+   "text": "식품에 색을 냅니다.",
+   "sources": [
+    {
+     "name": "EFSA: 이산화티타늄 평가 (2021)",
+     "url": "https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive"
+    }
+   ],
+   "uses": [
+    "착색료"
+   ],
+   "aliases": [],
+   "evaluation": {
+    "text": "유럽 EFSA는 2021년에 유전독성 우려를 배제할 수 없어, 식품첨가물로서 더 이상 안전하다고 볼 수 없다고 평가했습니다.",
+    "source": {
+     "name": "EFSA: 이산화티타늄 평가 (2021)",
+     "url": "https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive"
+    }
+   }
   }
- }
+ ]
 };

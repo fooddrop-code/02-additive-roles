@@ -1,0 +1,181 @@
+{
+ "reviewedAt": "2027-01-01",
+ "newAdditives": {
+  "레시틴": {
+   "uses": [
+    "유화제"
+   ],
+   "text": "물과 기름이 골고루 섞이도록 돕습니다.",
+   "aliases": [
+    "대두레시틴",
+    "해바라기레시틴"
+   ],
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ]
+  },
+  "펙틴": {
+   "uses": [
+    "증점제"
+   ],
+   "text": "식품을 걸쭉하게 만듭니다.",
+   "aliases": [],
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ]
+  },
+  "탄산수소나트륨": {
+   "uses": [
+    "팽창제"
+   ],
+   "text": "반죽이 부풀어 오르도록 돕습니다.",
+   "aliases": [
+    "중탄산나트륨"
+   ],
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ]
+  },
+  "L-글루탐산나트륨": {
+   "uses": [
+    "향미증진제"
+   ],
+   "text": "식품의 맛을 더합니다.",
+   "aliases": [
+    "L-글루타민산나트륨",
+    "글루탐산나트륨",
+    "글루타민산나트륨",
+    "MSG"
+   ],
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ]
+  },
+  "소브산": {
+   "uses": [
+    "보존료"
+   ],
+   "text": "미생물 때문에 품질이 떨어지는 것을 늦춥니다.",
+   "aliases": [
+    "소르빈산"
+   ],
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ]
+  },
+  "안식향산": {
+   "uses": [
+    "보존료"
+   ],
+   "text": "미생물 때문에 품질이 떨어지는 것을 늦춥니다.",
+   "aliases": [
+    "벤조산"
+   ],
+   "sources": [
+    {
+     "name": "식품안전나라: 첨가물의 용도",
+     "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs430&menu_grp=MENU_NEW01&menu_no=3725&ntctxt_no=1069700"
+    }
+   ]
+  },
+  "수크랄로스": {
+   "uses": [
+    "감미료"
+   ],
+   "text": "식품에 단맛을 냅니다.",
+   "aliases": [],
+   "sources": [
+    {
+     "name": "FDA: 아스파탐과 그 밖의 감미료",
+     "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+    }
+   ]
+  },
+  "이산화티타늄": {
+   "uses": [
+    "착색료"
+   ],
+   "text": "식품에 색을 냅니다.",
+   "aliases": [],
+   "sources": [
+    {
+     "name": "EFSA: 이산화티타늄 평가 (2021)",
+     "url": "https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive"
+    }
+   ]
+  }
+ },
+ "evaluations": {
+  "레시틴": {
+   "text": "유럽 EFSA는 2017년 평가에서, 보고된 용도와 추정 섭취량이라면 만 1세가 넘은 일반 인구에 안전성 우려가 없다고 보았습니다.",
+   "source": {
+    "name": "EFSA: 레시틴 재평가 (2017)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7010002/"
+   }
+  },
+  "아세설팜칼륨": {
+   "text": "미국 FDA는 승인된 사용 조건에서 일반 인구에 안전하다고 설명합니다.",
+   "source": {
+    "name": "FDA: 아스파탐과 그 밖의 감미료",
+    "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+   }
+  },
+  "수크랄로스": {
+   "text": "미국 FDA는 승인된 사용 조건에서 일반 인구에 안전하다고 설명합니다.",
+   "source": {
+    "name": "FDA: 아스파탐과 그 밖의 감미료",
+    "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+   }
+  },
+  "아스파탐": {
+   "text": "미국 FDA는 승인된 사용 조건에서 일반 인구에 안전하다고 설명합니다. 국제암연구소(IARC)는 2023년에 ‘사람에게 암을 일으킬 가능성이 있는 물질’로 분류했고, FDA는 이 결론에 동의하지 않는다고 밝혔습니다. 페닐케톤뇨증(PKU)이 있는 사람은 피하거나 섭취를 제한해야 합니다.",
+   "source": {
+    "name": "FDA: 아스파탐과 그 밖의 감미료",
+    "url": "https://www.fda.gov/food/food-additives-petitions/aspartame-and-other-sweeteners-food"
+   }
+  },
+  "이산화티타늄": {
+   "text": "유럽 EFSA는 2021년에 유전독성 우려를 배제할 수 없어, 식품첨가물로서 더 이상 안전하다고 볼 수 없다고 평가했습니다.",
+   "source": {
+    "name": "EFSA: 이산화티타늄 평가 (2021)",
+    "url": "https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive"
+   }
+  }
+ },
+ "aliases": {
+  "비타민C": [
+   "아스코브산",
+   "L-아스코브산"
+  ],
+  "비타민B2": [
+   "리보플라빈"
+  ],
+  "비타민B1염산염": [
+   "티아민염산염"
+  ],
+  "말티톨액": [
+   "말티톨시럽"
+  ],
+  "향료": [
+   "착향료",
+   "천연향료",
+   "바닐라향",
+   "합성향료"
+  ]
+ }
+}

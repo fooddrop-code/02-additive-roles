@@ -3,107 +3,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>첨가물 역할 해석기</title>
+  <title>모구의 첨가물 도감</title>
+  <meta name="description" content="식품첨가물이 무엇이고, 식품마다 왜 넣는지 근거와 함께 찾아보는 도감입니다.">
+  <meta name="theme-color" content="#BED9F4">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root {
-      --page: #FFFFFF;    /* 배경 */
-      --ink: #1D1B22;     /* 글자 */
-      --soft: #5D5A66;    /* 보조 글자 */
-      --line: #D9D7DE;    /* 구분선 */
-      --tint: #EEEDF1;    /* 식품 종류의 색. 아래에서 종류별로 바뀐다 */
+      --sky: #BED9F4;     /* 위쪽 하늘색 */
+      --pale: #EDF5FC;    /* 카드 바탕 */
+      --yellow: #FFF1CD;  /* 버튼, 표시 */
+      --ink: #1B2430;     /* 글자 */
+      --soft: #55606E;    /* 보조 글자 */
+      --line: #D3DFEA;    /* 구분선 */
     }
-    [data-type="라면"] { --tint: #FFD3C2; }
-    [data-type="음료"] { --tint: #C9E4FF; }
-    [data-type="햄·소시지"] { --tint: #FFCFDC; }
-    [data-type="과자"] { --tint: #FFE38F; }
-    [data-type="아이스크림"] { --tint: #CBEFD6; }
     * { box-sizing: border-box; }
     body {
-      margin: 0; background: var(--page); color: var(--ink);
+      margin: 0; background: #FFFFFF; color: var(--ink);
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
     }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--ink); text-underline-offset: 3px; }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-    a { color: var(--ink); }
-    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3, p, ul { margin: 0; }
     [hidden] { display: none !important; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 48px; }
-    h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.25; letter-spacing: -0.03em; font-weight: 800; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
     .soft { color: var(--soft); }
 
-    /* 첫 화면: 제품 고르기 */
-    .types { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 20px 0 16px; }
-    .types button { min-height: 44px; padding: 0; border: 0; border-bottom: 4px solid transparent; background: none; font-size: 17px; color: var(--soft); }
-    .types button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 800; }
-    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
-    .product { display: flex; flex-direction: column; padding: 0; border: 3px solid var(--tint); border-radius: 20px; background: var(--tint); overflow: hidden; text-align: left; line-height: 1.4; }
-    .photo { display: grid; place-items: center; aspect-ratio: 1; padding: 12px; background: #FFFFFF; color: var(--soft); text-align: center; overflow: hidden; }
-    .photo img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
-    .product:hover { border-color: var(--ink); }
-    .info { padding: 10px 12px 12px; }
-    .product strong { display: block; font-size: 17px; }
+    /* 위쪽: 모구와 검색창 */
+    .top { background: var(--sky); border-radius: 0 0 36px 36px; }
+    .brand { display: inline-flex; align-items: center; min-height: 56px; font-weight: 800; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: 1fr 148px; align-items: end; }
+    .hero h1 { align-self: center; font-size: clamp(27px, 7.4vw, 44px); line-height: 1.25; letter-spacing: -0.03em; font-weight: 800; }
+    .hero svg { display: block; width: 148px; height: 148px; margin-bottom: -6px; }
+    .search { position: relative; padding-bottom: 28px; }
+    .search input { width: 100%; height: 60px; padding: 0 22px; border: 0; border-radius: 30px; background: #FFFFFF; font-size: 17px; }
+    .search input::placeholder { color: var(--soft); opacity: 1; }
 
-    /* 제품 화면 */
-    .back { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-    .head { display: flex; gap: 18px; align-items: center; margin: 8px 0 28px; }
-    .head .photo { flex: 0 0 116px; padding: 8px; border: 3px solid var(--tint); border-radius: 20px; }
-    .head h1 { font-size: clamp(24px, 5vw, 36px); }
-    h2 { font-size: 20px; margin-bottom: 8px; }
+    /* 메뉴와 종류 고르기 */
+    nav { display: flex; gap: 8px; margin: 24px 0; }
+    nav a { flex: 1; display: grid; place-items: center; min-height: 48px; padding: 4px 8px; border-radius: 24px; background: var(--pale); text-decoration: none; text-align: center; line-height: 1.25; }
+    nav a[aria-current] { background: var(--ink); color: #FFFFFF; font-weight: 700; }
+    .groups { display: flex; flex-wrap: wrap; gap: 0 18px; margin-bottom: 16px; }
+    .groups button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); }
+    .groups button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+
+    /* 카드 */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .card { display: block; padding: 16px 18px; border-radius: 20px; background: var(--pale); text-decoration: none; line-height: 1.45; }
+    .card:hover, .product:hover { background: var(--yellow); }
+    .card strong { display: block; margin-bottom: 2px; font-size: 18px; }
+    .line { display: block; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .product { display: block; padding: 8px 8px 14px; border-radius: 20px; background: var(--pale); text-decoration: none; line-height: 1.4; }
+    .product strong, .product .soft { display: block; padding: 0 8px; }
+    .photo { display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 10px; padding: 12px; border-radius: 14px; background: #FFFFFF; color: var(--soft); text-align: center; overflow: hidden; }
+    .photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+
+    /* 첨가물, 제품 화면 */
+    .page h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.25; letter-spacing: -0.02em; font-weight: 800; }
+    .page h1:focus { outline: none; }
+    .back { display: inline-flex; align-items: center; min-height: 48px; margin-top: 12px; font-weight: 600; }
+    h2 { margin: 36px 0 12px; font-size: 21px; }
+    .lead { margin-top: 12px; font-size: 18px; }
+    .why { margin-top: 12px; padding: 20px; border-radius: 20px; background: var(--pale); }
+    .why h3 { font-size: 18px; }
+    .why .type { display: inline-block; margin-bottom: 6px; padding: 1px 11px; border-radius: 13px; background: var(--yellow); font-weight: 700; }
+    .small { margin-top: 10px; font-size: 15px; }
+    .small p { margin-top: 6px; }
+    .small summary { display: inline-block; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .head { display: flex; gap: 18px; align-items: center; margin-top: 8px; }
+    .head .photo { flex: 0 0 112px; margin: 0; padding: 8px; border: 2px solid var(--line); }
     .list { border-top: 1.5px solid var(--line); }
-    .list details { border-bottom: 1.5px solid var(--line); scroll-margin-top: 8px; }
-    summary { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; grid-row: 1 / 3; grid-column: 2; font-size: 28px; line-height: 1; }
-    details[open] > summary::after { content: "−"; }
-    .name { justify-self: start; padding: 1px 10px; border-radius: 8px; background: var(--tint); font-size: 18px; font-weight: 800; }
-    .what { grid-column: 1; margin-top: 4px; }
-    .body { padding: 0 0 22px; max-width: 40em; }
-    .body h3 { margin: 14px 0 2px; font-size: 15px; color: var(--soft); font-weight: 400; }
-    .body .lead { font-size: 17px; }
-    .more { font-size: 14px; color: var(--soft); margin-top: 14px; }
-    .more summary { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
-    .more summary::after { content: none !important; }
-    .list .more { border: 0; }
-    .more p { margin-top: 6px; }
-    .others { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .others button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 22px; background: var(--tint); text-align: left; line-height: 1.35; }
-    .others button:hover { box-shadow: inset 0 0 0 2px var(--ink); }
-    .plain { margin-top: 32px; }
-    .plain li { margin-top: 4px; }
-    .plain ul { margin: 0; padding-left: 20px; }
-    .label { margin-top: 32px; padding: 20px; border: 1.5px solid var(--line); border-radius: 20px; }
-    .label p { line-height: 1.95; word-break: normal; }
-    mark { padding: 2px 4px; border-radius: 5px; background: var(--tint); color: inherit; font-weight: 700; }
-    footer { margin-top: 48px; padding-top: 14px; border-top: 1.5px solid var(--line); font-size: 14px; color: var(--soft); }
+    .list > details { border-bottom: 1.5px solid var(--line); scroll-margin-top: 8px; }
+    .list > details > summary { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; }
+    .list > details > summary::-webkit-details-marker { display: none; }
+    .list > details > summary::after { content: "+"; grid-row: 1 / 3; grid-column: 2; font-size: 28px; line-height: 1; }
+    .list > details[open] > summary::after { content: "−"; }
+    .list strong { font-size: 18px; }
+    .body { padding-bottom: 20px; }
+    .body h3 { margin: 12px 0 2px; font-size: 15px; font-weight: 400; color: var(--soft); }
+    .body > p { font-size: 17px; }
+    .raw { line-height: 1.95; word-break: normal; }
+    mark { padding: 2px 4px; border-radius: 5px; background: var(--yellow); color: inherit; font-weight: 700; }
+    .plain { padding-left: 20px; }
+
+    /* 원재료 붙여넣기 */
+    textarea { display: block; width: 100%; min-height: 150px; margin: 12px 0; padding: 16px 18px; border: 2px solid var(--line); border-radius: 20px; background: #FFFFFF; line-height: 1.6; resize: vertical; }
+    .yellow { min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--yellow); font-weight: 700; }
+    .yellow:hover { background: #FFE6A6; }
+
+    footer { margin-top: 56px; padding: 20px 0 48px; border-top: 1.5px solid var(--line); font-size: 14px; color: var(--soft); }
     footer p { margin-bottom: 6px; }
-    @media (min-width: 700px) { .products { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 380px) { .hero { grid-template-columns: 1fr 116px; } .hero svg { width: 116px; height: 116px; } }
+    @media (min-width: 700px) { .hero { grid-template-columns: 1fr 210px; } .hero svg { width: 210px; height: 210px; } .products { grid-template-columns: repeat(4, 1fr); } }
   </style>
 </head>
 <body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">모구의 첨가물 도감</a>
+      <div id="hero">
+        <div class="hero">
+          <h1>이 첨가물,<br>왜 넣었을까?</h1>
+          <svg viewBox="0 0 200 180" role="img" aria-label="돋보기를 든 분홍 토끼 모구">
+            <path d="M62 91C39 73 39 20 59 18 77 16 79 57 82 80M113 79C111 43 121 13 137 18 154 23 147 67 137 90" fill="#F7A8B8" stroke="#483E45" stroke-width="3"/>
+            <path d="M58 64C51 41 54 30 58 30M128 63C130 40 133 30 135 31" fill="none" stroke="#FFE3EA" stroke-width="9" stroke-linecap="round"/>
+            <path d="M60 132C54 145 53 166 64 172 78 179 83 164 86 159L114 159C119 176 139 180 144 166 146 152 140 137 133 130" fill="#F7A8B8" stroke="#483E45" stroke-width="3"/>
+            <path d="M52 109C49 87 65 72 98 72 130 70 151 84 150 110 151 140 129 151 100 151 69 151 52 137 52 109Z" fill="#F7A8B8" stroke="#483E45" stroke-width="3"/>
+            <ellipse cx="70" cy="120" rx="10" ry="6" fill="#EC7F99"/><ellipse cx="128" cy="120" rx="10" ry="6" fill="#EC7F99"/>
+            <circle cx="82" cy="107" r="3.5" fill="#483E45"/><circle cx="118" cy="107" r="3.5" fill="#483E45"/>
+            <path d="M95 116Q100 120 105 116M100 120L100 124Q93 131 88 124M100 124Q107 131 112 124" fill="none" stroke="#483E45" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M72 143L100 152 124 143 124 158 101 164 74 157Z" fill="#568A70"/><circle cx="101" cy="158" r="3" fill="#FFE7A1"/>
+            <path d="M53 136Q35 134 39 149 43 160 61 150" fill="#F7A8B8" stroke="#483E45" stroke-width="3"/>
+            <path d="M143 127L162 149" stroke="#483E45" stroke-width="7" stroke-linecap="round"/><circle cx="140" cy="122" r="20" fill="#E5F3E9" fill-opacity=".9" stroke="#483E45" stroke-width="5"/>
+            <path d="M130 115Q136 108 143 109" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="search"><input id="q" type="search" autocomplete="off" aria-label="첨가물이나 제품 이름 검색" placeholder="첨가물, 제품 이름 검색"></div>
+      </div>
+    </div>
+  </header>
+
   <div class="wrap">
     <main>
-      <section id="home">
-        <h1>이 안에 뭐가 들었을까?</h1>
-        <p class="soft">제품을 누르면 들어 있는 첨가물과 넣은 이유를 알려드립니다.</p>
-        <div class="types" id="types" role="group" aria-label="식품 종류"></div>
-        <div class="products" id="products"></div>
+      <nav id="menu" aria-label="메뉴">
+        <a href="#">성분 도감</a>
+        <a href="#products">제품으로 보기</a>
+        <a href="#check">원재료 붙여넣기</a>
+      </nav>
+      <section id="found" aria-live="polite" hidden></section>
+      <section id="book"><div class="groups" id="groups" role="group" aria-label="첨가물 종류"></div><div class="cards" id="cards"></div></section>
+      <section id="products" hidden></section>
+      <section id="check" hidden>
+        <label for="text">포장지의 원재료명을 붙여넣으면 도감에 있는 첨가물을 찾아드립니다.</label>
+        <textarea id="text" placeholder="예: 정제수, 설탕, 구연산, 합성향료"></textarea>
+        <button class="yellow" id="run" type="button">첨가물 찾기</button>
+        <p class="small soft">적은 내용은 이 기기 안에서만 확인하고 어디에도 보내지 않습니다.</p>
+        <div id="result" aria-live="polite"></div>
       </section>
-      <section id="detail" hidden></section>
+      <section class="page" id="page" hidden></section>
     </main>
     <footer>
+      <p>첨가물 설명과 역할은 AI가 공개 자료를 보고 쓴 추정이며, 일부만 사람이 확인했습니다. 제조사가 밝힌 사용 목적이 아니며, 섭취 여부를 판단하는 용도로 쓸 수 없습니다.</p>
       <p>제품 사진과 원재료명 출처: 한국식품안전관리인증원 <a href="https://www.data.go.kr/data/15033307/openapi.do">HACCP 제품이미지 및 포장지표기정보</a>. 지금 판매하는 제품과 다를 수 있습니다.</p>
-      <p>첨가물 설명과 역할은 AI가 쓴 초안입니다. 제조사가 밝힌 사용 목적이 아니며, 섭취 여부를 판단하는 용도로 쓸 수 없습니다.</p>
     </footer>
   </div>
 
   <script src="data.js"></script>
   <script>
-    const { products, roles, about } = DATA;
+    const { products, roles, additives } = DATA;
     const $ = id => document.getElementById(id);
-    const findRole = (name, type) => roles.find(r => r.additive === name && r.type === type);
     const named = p => p.additives.filter(a => a.status === "이름 표시");
-    let type = "전체"; // 첫 화면에서 고른 식품 종류
+    const rolesOf = name => roles.filter(r => r.additive === name);
+    const unknown = r => r.role === "판단 어려움";
+    const roleText = r => unknown(r) ? "넣은 이유를 알기 어려움" : r.role;
+
+    // 도감의 종류. 식약처의 공식 용도를 쉬운 말로 묶었다
+    const GROUPS = {
+      "전체": null,
+      "단맛": ["감미료"],
+      "색": ["착색료", "발색제"],
+      "맛과 향": ["향미증진제", "향료"],
+      "걸쭉함과 섞임": ["증점제", "안정제", "유화제"],
+      "신맛과 산도": ["산도조절제"],
+      "보존": ["보존료", "산화방지제"],
+      "영양": ["영양강화제"],
+      "부풀리기": ["팽창제"],
+    };
+    const grouped = Object.values(GROUPS).flat();
+    GROUPS["그 밖"] = a => !a.uses.some(u => grouped.includes(u));
+    let group = "전체";
 
     // 태그 하나를 만드는 도우미
     function el(tag, text, className) {
@@ -112,19 +183,14 @@
       if (className) node.className = className;
       return node;
     }
-    function button(text, onClick, className) {
-      const node = el("button", text, className);
-      node.type = "button";
-      node.addEventListener("click", onClick);
-      return node;
+    function link(text, href, className) {
+      const a = el("a", text, className);
+      a.href = href;
+      return a;
     }
     function sourceLine(title, sources) {
       const line = el("p", title);
-      sources.forEach((s, i) => {
-        const link = el("a", s.name);
-        link.href = s.url;
-        line.append(i ? ", " : "", link);
-      });
+      sources.forEach((s, i) => line.append(i ? ", " : "", link(s.name, s.url)));
       return line;
     }
     // 사진을 불러오지 못하면 글자로 대신한다
@@ -133,143 +199,215 @@
       if (!p.photo) { box.textContent = "사진 없음"; return box; }
       const img = el("img");
       img.alt = "";
+      img.loading = "lazy";
       img.addEventListener("error", () => box.replaceChildren("사진을 불러오지 못했습니다"));
       img.src = p.photo;
       box.append(img);
       return box;
     }
-    // 주소의 # 뒤에 제품과 첨가물을 적어 두면 뒤로 가기가 된다
-    const go = (id, name) => { location.hash = id ? id + (name ? "/" + encodeURIComponent(name) : "") : ""; };
 
-    function drawHome() {
-      const types = ["전체", ...new Set(products.map(p => p.type))];
-      $("types").replaceChildren(...types.map(t => {
-        const b = button(t, () => {
-          type = t;
-          drawHome();
-          $("types").querySelector('[aria-pressed="true"]').focus();
-        });
-        b.setAttribute("aria-pressed", t === type);
-        return b;
-      }));
-      $("products").replaceChildren(...products.filter(p => type === "전체" || p.type === type).map(p => {
-        const b = button("", () => go(p.id), "product");
-        b.dataset.type = p.type;
-        const info = el("span", "", "info");
-        info.append(el("strong", p.name), el("span", `첨가물 ${named(p).length}종`, "soft"));
-        b.append(photo(p), info);
-        return b;
-      }));
+    function card(a) {
+      const c = link("", "#a/" + encodeURIComponent(a.name), "card");
+      const list = rolesOf(a.name);
+      c.append(el("strong", a.name));
+      if (!list.length) c.append(el("span", a.text, "soft line"));
+      for (const r of list) c.append(el("span", `${r.type}: ${roleText(r)}`, "soft line"));
+      return c;
+    }
+    function productCard(p) {
+      const c = link("", "#" + p.id, "product");
+      c.append(photo(p), el("strong", p.name), el("span", `첨가물 ${named(p).length}종`, "soft"));
+      return c;
+    }
+    function grid(items, className) {
+      const box = el("div", "", className);
+      box.append(...items);
+      return box;
     }
 
-    function drawAdditive(p, a) {
-      const role = findRole(a.name, p.type);
-      const item = el("details");
-      item.dataset.name = a.name;
-      const top = el("summary");
-      const unknown = role && role.role === "판단 어려움";
-      top.append(el("span", a.name, "name"),
-        el("span", !role ? "역할 설명 준비 중" : unknown ? "넣은 이유를 알기 어려움" : role.role, "what"));
-      const body = el("div", "", "body");
-      if (about[a.name]) body.append(el("h3", "어떤 것인가요?"), el("p", about[a.name].text, "lead"));
-      if (role) body.append(el("h3", "여기서는 왜 넣었나요?"), el("p", role.easy, "lead"));
+    function drawBook() {
+      $("groups").replaceChildren(...Object.keys(GROUPS).map(name => {
+        const b = el("button", name);
+        b.type = "button";
+        b.setAttribute("aria-pressed", name === group);
+        b.addEventListener("click", () => {
+          group = name;
+          drawBook();
+          $("groups").querySelector('[aria-pressed="true"]').focus();
+        });
+        return b;
+      }));
+      const rule = GROUPS[group];
+      const fits = a => !rule || (typeof rule === "function" ? rule(a) : a.uses.some(u => rule.includes(u)));
+      $("cards").replaceChildren(...additives.filter(fits).sort((a, b) => a.name.localeCompare(b.name, "ko")).map(card));
+    }
 
-      const others = [...new Set(products.map(x => x.type))].filter(t => t !== p.type)
-        .map(t => products.find(x => x.type === t && named(x).some(y => y.name === a.name))).filter(Boolean);
-      if (others.length) {
-        const group = el("div", "", "others");
-        for (const x of others) {
-          const r = findRole(a.name, x.type);
-          const text = !r ? "준비 중" : r.role === "판단 어려움" ? "이유를 알기 어려움" : r.role;
-          const b = button(`${x.name}: ${text}`, () => go(x.id, a.name));
-          b.dataset.type = x.type;
-          group.append(b);
-        }
-        body.append(el("h3", "다른 식품에도 들어 있어요"), group);
+    // 검색: 띄어쓰기와 대소문자를 무시하고 이름, 다른 이름, 공식 용도에서 찾는다
+    const plain = s => s.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+    function drawFound() {
+      const q = plain($("q").value);
+      $("found").hidden = !q;
+      if (!q) return;
+      const a = additives.filter(x => [x.name, ...x.aliases, ...x.uses].some(n => plain(n).includes(q)));
+      const p = products.filter(x => plain(x.name + x.type).includes(q));
+      const box = $("found");
+      box.replaceChildren();
+      if (a.length) box.append(el("h2", `첨가물 ${a.length}종`), grid(a.map(card), "cards"));
+      if (p.length) box.append(el("h2", `제품 ${p.length}개`), grid(p.map(productCard), "products"));
+      if (!a.length && !p.length) {
+        const line = el("p", "포장지의 원재료명이 있으면 ");
+        const go = link("붙여넣어 찾아볼 수 있습니다", "#check");
+        go.addEventListener("click", () => { $("q").value = ""; showSearch(shown); });
+        line.append(go, ".");
+        box.append(el("h2", "도감에 없는 이름입니다"), line);
       }
-      if (role) {
-        const more = el("details", "", "more");
-        more.append(el("summary", "근거 보기"),
-          el("p", "판단 이유: " + role.reason),
-          el("p", "공식 용도: " + role.officialUse.join(", ")),
-          el("p", "확신 정도: " + role.confidence));
-        if (role.note) more.append(el("p", "참고: " + role.note));
-        if (about[a.name]) more.append(sourceLine("설명의 출처: ", about[a.name].sources));
-        more.append(sourceLine("역할의 출처: ", role.sources), el("p", role.humanChecked
-          ? "역할은 AI가 쓴 초안을 사람이 확인했습니다."
-          : "역할은 AI가 쓴 초안이며 아직 사람이 확인하지 않았습니다."));
-        body.append(more);
+    }
+
+    function evidence(r, more) {
+      const box = el("details", "", "small");
+      box.append(el("summary", "근거 보기"), el("p", "판단 이유: " + r.reason),
+        el("p", "공식 용도: " + r.officialUse.join(", ")), el("p", "확신 정도: " + r.confidence));
+      if (r.note) box.append(el("p", "참고: " + r.note));
+      if (more) box.append(more);
+      box.append(sourceLine("역할의 출처: ", r.sources), el("p", r.humanChecked
+        ? "역할은 AI가 쓴 초안을 사람이 확인했습니다."
+        : "역할은 AI가 쓴 초안이며 아직 사람이 확인하지 않았습니다."));
+      return box;
+    }
+
+    function drawAdditive(a) {
+      const h1 = el("h1", a.name);
+      const box = $("page");
+      box.replaceChildren(link("도감으로", "#", "back"), h1, el("p", a.text, "lead"),
+        el("p", "공식 용도: " + a.uses.join(", "), "soft"));
+      if (a.aliases.length) box.append(el("p", "라벨의 다른 이름: " + a.aliases.join(", "), "soft"));
+      const about = sourceLine("설명의 출처: ", a.sources);
+      about.className = "small soft";
+      box.append(about, el("h2", "식품마다 왜 넣나요?"));
+      const list = rolesOf(a.name);
+      if (!list.length) box.append(el("p", "어떤 식품에 왜 넣는지는 아직 조사하지 않았습니다."));
+      for (const r of list) {
+        const why = el("div", "", "why");
+        const names = el("p", "들어 있는 제품: ", "small");
+        products.filter(p => p.type === r.type && named(p).some(x => x.name === a.name))
+          .forEach((p, i) => names.append(i ? ", " : "", link(p.name, `#${p.id}/${encodeURIComponent(a.name)}`)));
+        why.append(el("span", r.type, "type"), el("h3", roleText(r)), el("p", r.easy), names, evidence(r));
+        box.append(why);
       }
-      item.append(top, body);
-      return item;
+      box.append(el("h2", "안전성 평가 자료"));
+      if (a.evaluation) {
+        box.append(el("p", a.evaluation.text), sourceLine("출처: ", [a.evaluation.source]),
+          el("p", "해외 기관의 평가입니다. 국내 기준이나 특정 제품의 안전성을 확인한 것은 아닙니다.", "small soft"));
+      } else box.append(el("p", "아직 정리하지 않았습니다. 안전하다는 뜻도, 위험하다는 뜻도 아닙니다."));
+      return h1;
     }
 
     function drawProduct(p, name) {
-      const box = $("detail");
-      box.dataset.type = p.type;
-      const head = el("div", "", "head");
-      const title = el("div");
-      const h1 = el("h1", p.name);
-      h1.tabIndex = -1;
+      const box = $("page");
+      const head = el("div", "", "head"), title = el("div"), h1 = el("h1", p.name);
       title.append(h1, el("p", p.legalType, "soft"));
       head.append(photo(p), title);
       const list = el("div", "", "list");
-      list.append(...named(p).map(a => drawAdditive(p, a)));
-      box.replaceChildren(button("제품 목록으로", () => go(), "back"), head,
-        el("h2", `들어 있는 첨가물 ${named(p).length}종`), list);
+      for (const x of named(p)) {
+        const a = additives.find(y => y.name === x.name), r = rolesOf(x.name).find(y => y.type === p.type);
+        const item = el("details"), top = el("summary"), body = el("div", "", "body");
+        item.dataset.name = x.name;
+        top.append(el("strong", x.name), el("span", roleText(r)));
+        body.append(el("h3", "어떤 것인가요?"), el("p", a.text), el("h3", "여기서는 왜 넣었나요?"), el("p", r.easy),
+          evidence(r, sourceLine("설명의 출처: ", a.sources)), link("도감에서 자세히 보기", "#a/" + encodeURIComponent(x.name)));
+        item.append(top, body);
+        list.append(item);
+      }
+      box.replaceChildren(link("제품 목록으로", "#products", "back"), head, el("h2", `들어 있는 첨가물 ${named(p).length}종`), list);
 
       const rest = p.additives.filter(a => a.status !== "이름 표시");
       if (rest.length) {
-        const plain = el("div", "", "plain");
-        const ul = el("ul");
+        const ul = el("ul", "", "plain");
         ul.append(...rest.map(a => el("li", a.status === "용도만 표시"
           ? `${a.name}: 용도만 적혀 있어 어떤 물질인지 알 수 없습니다.`
           : `${a.name}: 첨가물인지 확인하지 못했습니다.`)));
-        plain.append(el("h2", "라벨만으로 알 수 없는 것"), ul);
-        box.append(plain);
+        box.append(el("h2", "라벨만으로 알 수 없는 것"), ul);
       }
-
-      const label = el("div", "", "label");
-      const raw = el("p");
-      let at = 0;
-      for (const m of p.marks) {
-        raw.append(p.raw.slice(at, m.start));
-        const known = p.additives.find(a => a.name === m.name).status === "이름 표시";
-        const text = p.raw.slice(m.start, m.end);
-        raw.append(known ? el("mark", text) : text);
-        at = m.end;
-      }
-      raw.append(p.raw.slice(at));
-      label.append(el("h2", "원재료명 전체"), raw);
-      box.append(label);
+      const marks = p.marks.filter(m => p.additives.find(a => a.name === m.name).status === "이름 표시");
+      box.append(el("h2", "원재료명 전체"), marked(p.raw, marks));
 
       const open = [...list.children].find(d => d.dataset.name === name);
-      if (open) {
-        open.open = true;
-        open.querySelector("summary").focus({ preventScroll: true });
-        open.scrollIntoView();
-      } else {
-        h1.focus({ preventScroll: true });
-        scrollTo(0, 0);
+      if (open) open.open = true;
+      return open ? open.querySelector("summary") : h1;
+    }
+    // 원재료명에서 첨가물 이름에 색을 칠한다
+    function marked(raw, marks) {
+      const line = el("p", "", "raw");
+      let at = 0;
+      for (const m of marks) {
+        line.append(raw.slice(at, m.start), el("mark", raw.slice(m.start, m.end)));
+        at = m.end;
       }
+      line.append(raw.slice(at));
+      return line;
     }
 
-    let homeScroll = 0, shown = "home";
-    function draw() {
-      const [id, part] = location.hash.slice(1).split("/");
-      const p = products.find(x => x.id === id);
-      let name = "";
-      try { name = decodeURIComponent(part || ""); } catch { /* 잘못된 주소는 무시 */ }
-      if (p && shown === "home") homeScroll = scrollY;
-      $("home").hidden = !!p;
-      $("detail").hidden = !p;
-      document.title = (p ? p.name + " - " : "") + "첨가물 역할 해석기";
-      if (p) drawProduct(p, name);
-      else if (shown !== "home") scrollTo(0, homeScroll); // 보던 자리로 돌아간다
-      shown = p ? "product" : "home";
+    // 붙여넣은 원재료명에서 첨가물 이름을 찾는다. 다른 글자와 붙어 있으면 세지 않는다.
+    // 뒤에 숫자가 오는 것은 함량(예: 천연바닐라향0.13%)이라 센다
+    const names = additives.flatMap(a => [a.name, ...a.aliases].map(n => ({ a, n })));
+    const edge = "[\\p{L}\\p{N}]";
+    const pattern = n => new RegExp(
+      `(?<!${edge})` + [...n.replace(/\s/g, "")].map(c => c.replace(/[.*+?^${}()|[\]\\\-']/g, "[$&]")).join("\\s*") + (/\d$/.test(n) ? `(?!${edge})` : "(?!\\p{L})"), "giu");
+    const USES = ["감미료", "착색료", "산도조절제", "향미증진제", "유화제", "증점제", "안정제", "보존료", "산화방지제", "팽창제", "영양강화제", "발색제"];
+    function analyze(raw) {
+      const marks = [];
+      for (const { a, n } of names)
+        for (const m of raw.matchAll(pattern(n))) marks.push({ start: m.index, end: m.index + m[0].length, name: a.name });
+      marks.sort((x, y) => x.start - y.start || y.end - x.end);
+      const clean = marks.filter((m, i) => !marks.slice(0, i).some(k => m.start < k.end && m.end <= k.end));
+      const uses = USES.filter(u => new RegExp(`(?:^|[,:{\\[(])\\s*${u}\\s*(?=$|[,}\\])])`, "u").test(raw));
+      return { marks: clean, found: [...new Set(clean.map(m => m.name))], uses };
     }
+    $("run").addEventListener("click", () => {
+      const raw = $("text").value.trim(), box = $("result");
+      if (!raw) { box.replaceChildren(el("h2", "원재료명을 먼저 적어주세요")); return; }
+      const { marks, found, uses } = analyze(raw);
+      box.replaceChildren(el("h2", found.length ? `도감에 있는 첨가물 ${found.length}종을 찾았습니다` : "도감에 있는 첨가물을 찾지 못했습니다"));
+      if (found.length) box.append(grid(found.map(n => card(additives.find(a => a.name === n))), "cards"));
+      if (uses.length) box.append(el("p", `용도만 적힌 것: ${uses.join(", ")}. 어떤 물질인지는 라벨만으로 알 수 없습니다.`, "small"));
+      box.append(el("p", `도감에는 ${additives.length}종만 있어 빠진 첨가물이 있을 수 있습니다. 찾지 못했다고 첨가물이 없다는 뜻은 아닙니다.`, "small"));
+      if (found.length) box.append(el("h2", "찾은 위치"), marked(raw, marks));
+    });
+
+    // 주소의 # 뒤를 보고 화면을 고른다. 예: #a/구아검, #제품번호/구아검, #products, #check
+    let listScroll = 0, shown = "book";
+    function draw() {
+      const parts = location.hash.slice(1).split("/").map(x => { try { return decodeURIComponent(x); } catch { return ""; } });
+      const a = parts[0] === "a" && additives.find(x => x.name === parts[1]);
+      const p = products.find(x => x.id === parts[0]);
+      const view = a || p ? "page" : ["products", "check"].includes(parts[0]) ? parts[0] : "book";
+      if (view === "page" && shown !== "page") listScroll = scrollY;
+      const searching = view !== "page" && view === shown && $("q").value.trim();
+      if (!searching && view !== "page" && shown !== "page") $("q").value = "";
+      for (const id of ["book", "products", "check", "page"]) $(id).hidden = id !== view;
+      $("hero").hidden = $("menu").hidden = view === "page";
+      [...$("menu").children].forEach((m, i) => ["book", "products", "check"][i] === view ? m.setAttribute("aria-current", "page") : m.removeAttribute("aria-current"));
+      document.title = (a || p ? (a || p).name + " - " : "") + "모구의 첨가물 도감";
+      if (view === "page") {
+        $("found").hidden = true;
+        const focus = a ? drawAdditive(a) : drawProduct(p, parts[1]);
+        if (focus.tagName === "H1") { focus.tabIndex = -1; scrollTo(0, 0); } else focus.scrollIntoView();
+        focus.focus({ preventScroll: true });
+      } else {
+        showSearch(view);
+        if (shown === "page") scrollTo(0, listScroll); // 보던 자리로 돌아간다
+      }
+      shown = view;
+    }
+    // 검색어가 있으면 목록 대신 검색 결과를 보여준다
+    function showSearch(view) {
+      drawFound();
+      $(view).hidden = !!$("q").value.trim();
+    }
+    $("q").addEventListener("input", () => showSearch(shown));
     addEventListener("hashchange", draw);
-    drawHome();
+    drawBook();
+    $("products").append(grid(products.map(productCard), "products"));
     draw();
   </script>
 </body>
